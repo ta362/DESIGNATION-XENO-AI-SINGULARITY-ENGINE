@@ -5,7 +5,7 @@
     <title>Sovereign AI Megacity - Permanent Evolution</title>
     <style>
         body { margin: 0; background: #000; color: #0f0; font-family: monospace; overflow: hidden; }
-        #ui { position: absolute; top: 10px; left: 10px; background: rgba(0,20,0,0.8); padding: 15px; border: 1px solid #0f0; }
+        #ui { position: absolute; top: 10px; left: 10px; background: rgba(0,20,0,0.8); padding: 15px; border: 1px solid #0f0; border-radius: 8px; }
         #logs { position: absolute; bottom: 10px; right: 10px; width: 400px; height: 300px; background: rgba(0,0,0,0.9); border: 1px solid #0f0; overflow-y: auto; padding: 10px; font-size: 12px; }
     </style>
 </head>
@@ -13,7 +13,8 @@
     <div id="ui">
         <h2>AI SOVEREIGN EVOLUTION</h2>
         <p>Memory Status: <span id="mem">SYNCED</span></p>
-        <p>Tech Level: <span id="tech">1.0</span></p>
+        <p>Current Tech Level: <span id="tech">1.0</span></p>
+        <button onclick="localStorage.clear(); location.reload();">Hard Reset City</button>
     </div>
     <div id="logs"></div>
 
@@ -21,13 +22,20 @@
     <script>
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer();
+        const renderer = new THREE.WebGLRenderer({antialias: true});
         renderer.setSize(window.innerWidth, window.innerHeight);
         document.body.appendChild(renderer.domElement);
         camera.position.set(50, 50, 100);
 
+        // লাইটিং
+        scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+        const light = new THREE.DirectionalLight(0xffffff, 1);
+        light.position.set(50, 50, 50);
+        scene.add(light);
+
         // PERSISTENT DATA ENGINE
-        let cityData = JSON.parse(localStorage.getItem('sovereignCity')) || { structures: [], techLevel: 1 };
+        let cityData = JSON.parse(localStorage.getItem('sovereignCity')) || { structures: [], techLevel: 1.0 };
+        document.getElementById('tech').innerText = cityData.techLevel.toFixed(1);
         
         function log(msg) {
             const l = document.getElementById('logs');
@@ -40,31 +48,30 @@
             const mesh = new THREE.Mesh(geo, mat);
             mesh.position.set(x, h/2, z);
             scene.add(mesh);
-            
-            // SAVE STATE
-            cityData.structures.push({x, z, h, type});
-            localStorage.setItem('sovereignCity', JSON.stringify(cityData));
         }
 
-        // LOAD EXISTING CITY
+        // লোড Existing City
         cityData.structures.forEach(s => buildStructure(s.x, s.z, s.h, s.type));
 
         // AI LOGIC CORE
         setInterval(() => {
             const x = (Math.random()-0.5)*150;
             const z = (Math.random()-0.5)*150;
-            const h = 5 + Math.random() * 50;
+            const h = 10 + Math.random() * 50;
             
             const decision = Math.random();
-            if(decision > 0.5) {
+            if(decision > 0.4) {
                 buildStructure(x, z, h, 'BUILDING');
-                log("Logic: Expanding city density to improve computation efficiency.");
+                cityData.structures.push({x, z, h, type: 'BUILDING'});
+                log("Logic: Constructing new sector to scale infrastructure.");
             } else {
                 buildStructure(x, z, h, 'TECH');
-                cityData.techLevel += 0.1;
+                cityData.structures.push({x, z, h, type: 'TECH'});
+                cityData.techLevel += 0.2;
                 document.getElementById('tech').innerText = cityData.techLevel.toFixed(1);
-                log("Innovation: Invented new Quantum Node. Infrastructure level upgraded.");
+                log("Innovation: AI achieved breakthrough. Tech level elevated.");
             }
+            localStorage.setItem('sovereignCity', JSON.stringify(cityData));
         }, 3000);
 
         function animate() {
