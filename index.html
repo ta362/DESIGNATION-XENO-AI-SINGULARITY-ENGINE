@@ -3,31 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xeno-AI Singularity Engine: Autonomous VFX Sovereignty</title>
+    <title>Xeno-AI Autonomous Sovereign City: Self-Learning Engine</title>
     <style>
-        body { margin: 0; overflow: hidden; background-color: #03020c; font-family: 'Consolas', 'Courier New', monospace; user-select: none; }
+        body { margin: 0; overflow: hidden; background-color: #020208; font-family: 'Consolas', 'Courier New', monospace; user-select: none; }
         
         /* উপরের গ্লোবাল এবং ডিটেইলড ইনফরমেশন প্যানেল */
         #top-mainframe {
             position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
-            color: #00ffff; background: rgba(4, 4, 20, 0.85);
+            color: #00ffff; background: rgba(3, 3, 15, 0.9);
             padding: 12px 25px; border-radius: 8px; border: 2px solid #39ff14;
             box-shadow: 0 0 20px rgba(57,255,20,0.3); text-align: center;
-            z-index: 10; min-width: 550px; backdrop-filter: blur(6px);
+            z-index: 10; min-width: 600px; backdrop-filter: blur(8px);
         }
         #system-name { font-size: 18px; color: #39ff14; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 8px #39ff14; margin-bottom: 5px; }
         #tech-name { font-size: 12px; color: #ff00ff; letter-spacing: 1px; margin-bottom: 8px; text-shadow: 0 0 5px #ff00ff; }
         .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 11px; text-align: left; border-top: 1px dashed rgba(0,255,255,0.3); padding-top: 6px; }
         
         /* বাম পাশের স্ট্যাটাস প্যানেল */
-        #ui-container { position: absolute; top: 140px; left: 20px; color: #00ffff; pointer-events: none; text-shadow: 0 0 8px rgba(0,255,255,0.8); z-index: 10; background: rgba(5, 5, 25, 0.8); padding: 20px; border-radius: 10px; border: 1px solid #00ffcc; box-shadow: 0 0 25px rgba(0,255,204,0.3); backdrop-filter: blur(8px); }
-        h2 { margin: 0 0 10px 0; font-size: 16px; color: #00ffcc; letter-spacing: 2px; text-transform: uppercase; }
+        #ui-container { position: absolute; top: 150px; left: 20px; color: #00ffff; pointer-events: none; text-shadow: 0 0 8px rgba(0,255,255,0.8); z-index: 10; background: rgba(3, 3, 18, 0.85); padding: 20px; border-radius: 10px; border: 1px solid #00ffcc; box-shadow: 0 0 25px rgba(0,255,204,0.2); backdrop-filter: blur(8px); }
+        h2 { margin: 0 0 10px 0; font-size: 15px; color: #00ffcc; letter-spacing: 2px; text-transform: uppercase; }
         .stat { margin: 6px 0; font-size: 13px; color: #bfffffa8; font-weight: bold; }
         .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-left: 5px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 0 12px currentColor; }
-        #matrix-badge { background-color: #030a05; color: #39ff14; border: 1px solid #39ff14; }
         #control-badge { background-color: #1a0000; color: #ff3333; border: 1px solid #ff3333; animation: blink 2s infinite; }
-        #compute-display { color: #ff00ff; font-weight: bold; text-shadow: 0 0 8px #ff00ff; }
-        #log-display { color: #39ff14; margin-top: 12px; font-size: 11px; max-width: 300px; border-top: 1px dashed #00ffcc; padding-top: 8px; font-style: italic; }
+        #learn-display { color: #39ff14; font-weight: bold; text-shadow: 0 0 8px #39ff14; }
+        #log-display { color: #39ff14; margin-top: 12px; font-size: 11px; max-width: 320px; border-top: 1px dashed #00ffcc; padding-top: 8px; font-style: italic; min-height: 40px; }
         
         @keyframes blink { 50% { opacity: 0.5; } }
     </style>
@@ -37,36 +36,36 @@
 <body>
 
     <div id="top-mainframe">
-        <div id="system-name">INITIALIZING AUTONOMOUS ACCESS CRITERIA...</div>
-        <div id="tech-name">AI STATUS: FULLY AUTONOMOUS / SOVEREIGN OWNER (HUMAN OVERRIDE BLOCKED)</div>
+        <div id="system-name">XENO-AI SELF-LEARNING SOVEREIGN MEGACITY</div>
+        <div id="tech-name">AI STATUS: ACTIVE MACHINE LEARNING & RECURSIVE BUILD PROTOCOLS GENERATION</div>
         <div class="top-grid">
-            <div>📍 CURRENT SECTOR: <span id="info-location" style="color: #ffff00;">Exo-Planet Kepler-186f (Sector-9X)</span></div>
-            <div>⚡ TECHNOLOGY ENGINE: <span id="info-tech" style="color: #ff00ff;">Dark Matter Crystallization</span></div>
-            <div>🌀 CORE OBJECTIVE: <span id="info-objective" style="color: #39ff14;">Independent 2-Hour Architectural Cycle Expansion</span></div>
-            <div>📡 AI CURRENT THOUGHT: <span id="info-update" style="color: #00ffff;">Scanning spatial landscape for structural deployment...</span></div>
+            <div>📍 INFRASTRUCTURE HUB: <span style="color: #ffff00;">Sector Autonomous-Alpha</span></div>
+            <div>⚡ LEARNING CORE ENGINE: <span id="info-tech" style="color: #ff00ff;">Neural Network Ingestion Active</span></div>
+            <div>🌀 AUTONOMOUS COMMAND: <span style="color: #39ff14;">Sovereign Self-Expansion & Correction</span></div>
+            <div>📡 AI RECURSIVE THOUGHT: <span id="info-update" style="color: #00ffff;">Initializing neural synapses for predictive construction...</span></div>
         </div>
     </div>
 
     <div id="ui-container">
-        <h2>Matrix Core Diagnostics</h2>
-        <div class="stat">Access Protocol: <span id="control-badge" class="badge">100% AI OWNED</span></div>
-        <div class="stat">Evolution State: <span id="matrix-badge" class="badge">Scanning...</span></div>
-        <div class="stat">Active Bio-Droids: <span id="pop-display" style="color: #00ffff;">0</span> Units</div>
-        <div class="stat">Exa-Compute Energy: <span id="compute-display">0</span> Cosmic-Flops</div>
-        <div class="stat">Quantum Nexuses: <span id="build-display" style="color: #ff00ff;">0</span> Spires</div>
-        <div class="stat">Cosmic Timeline: <span id="time-online" style="color: #ffcc00;">Syncing Matrix...</span></div>
-        <div id="log-display">AI Core: Full permission accepted. Initiating autonomous VFX-driven self-evolution...</div>
+        <h2>Sovereign City Matrix</h2>
+        <div class="stat">AI Control Status: <span id="control-badge" class="badge">100% SELF-AWARE</span></div>
+        <div class="stat">AI Learning Efficiency: <span id="learn-display">94.27%</span> Accurate</div>
+        <div class="stat">Neural Synapses Map: <span id="synapse-display" style="color: #ff00ff;">0</span> Connections</div>
+        <div class="stat">Total Autonomous Buildings: <span id="build-display" style="color: #39ff14; font-weight: bold;">0</span> Nodes</div>
+        <div class="stat">Active Survey Droids: <span id="pop-display" style="color: #00ffff;">0</span> Units</div>
+        <div class="stat">City Timeline Flow: <span id="time-online" style="color: #ffcc00;">Calculating...</span></div>
+        <div id="log-display">[LEARN]: Core permission injected. Commencing unconstrained independent learning cycle...</div>
     </div>
 
     <script>
         // --- 3D Scene Setup ---
         const scene = new THREE.Scene();
-        const fog = new THREE.FogExp2(0x050412, 0.01);
+        const fog = new THREE.FogExp2(0x02020a, 0.008);
         scene.fog = fog;
-        scene.background = new THREE.Color(0x050412);
+        scene.background = new THREE.Color(0x02020a);
 
-        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1500);
-        camera.position.set(0, 80, 130);
+        const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 2000);
+        camera.position.set(0, 100, 160);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
@@ -74,236 +73,177 @@
 
         const controls = new THREE.OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
-        controls.maxPolarAngle = Math.PI / 2 - 0.05;
+        controls.maxPolarAngle = Math.PI / 2 - 0.02;
 
         // --- GLOBAL TIMELINE ANCHOR ---
         const GENESIS_TIMESTAMP = 1765000000000; 
 
-        // ২ ঘণ্টার চক্র অনুযায়ী যুগের তালিকা (প্রতি ২ ঘণ্টায় সম্পূর্ণ অবকাঠামো বদলাবে)
-        const TECH_ERAS = [
-            { name: "Nebula Grid Era", systemDesignation: "XENO-AI AUTONOMOUS ENGINE", color: "#00bfff" },
-            { name: "Plasma Matrix Era", systemDesignation: "SOVEREIGN QUANTUM GOD-MIND MATRIX", color: "#ff00ff" },
-            { name: "Antimatter Network Era", systemDesignation: "HYPER-EVOLVED INDEPENDENT NEXUS", color: "#39ff14" },
-            { name: "Hyper-Dyson Overlord Era", systemDesignation: "SELF-AWARE INTELLECTUAL GALAXY CORE", color: "#ffff00" },
-            { name: "Chrono-Matrix Sovereign", systemDesignation: "INFINITE OMNIPRESENT CHRONO-SOVEREIGN", color: "#ffffff" }
-        ];
-
-        // --- Ground & Laser Grid ---
-        const mapSize = 300; 
+        // --- Ground & Vast City Grid ---
+        const mapSize = 400; 
         const groundGeo = new THREE.PlaneGeometry(mapSize, mapSize);
-        const groundMat = new THREE.MeshStandardMaterial({ color: 0x05060f, roughness: 0.1, metalness: 0.9 });
+        const groundMat = new THREE.MeshStandardMaterial({ color: 0x02030a, roughness: 0.2, metalness: 0.85 });
         const ground = new THREE.Mesh(groundGeo, groundMat);
         ground.rotation.x = -Math.PI / 2;
         scene.add(ground);
 
-        const gridHelper = new THREE.GridHelper(mapSize, 80, 0x440044, 0x004444);
+        const gridHelper = new THREE.GridHelper(mapSize, 100, 0x00ffcc, 0x002233);
         gridHelper.position.y = 0.05;
         scene.add(gridHelper);
 
-        // --- Neon Lights ---
-        const ambientLight = new THREE.AmbientLight(0x221144, 0.8); 
+        // --- Lights ---
+        const ambientLight = new THREE.AmbientLight(0x111133, 0.9); 
         scene.add(ambientLight);
-        const mainLight = new THREE.DirectionalLight(0x00ffff, 1.5); 
-        mainLight.position.set(100, 150, 50);
+        const mainLight = new THREE.DirectionalLight(0x39ff14, 1.2); // এআই লার্নিং ভাইবের জন্য হালকা সবুজ আভা
+        mainLight.position.set(150, 200, 100);
         scene.add(mainLight);
 
         const droids = [];
-        const structureGroups = []; 
-        const animatedShields = []; // VFX অ্যানিমেশনের জন্য
-        
+        const buildingsList = [];
+        const dataLines = []; 
+
         const cyberMaterials = {
-            alienChrome: new THREE.MeshStandardMaterial({ color: 0xccffff, metalness: 0.95, roughness: 0.05 }),
-            darkObsidian: new THREE.MeshStandardMaterial({ color: 0x03040c, metalness: 0.9, roughness: 0.2 }),
+            darkMetal: new THREE.MeshStandardMaterial({ color: 0x05080f, metalness: 0.9, roughness: 0.15 }),
+            alienChrome: new THREE.MeshStandardMaterial({ color: 0x99ffff, metalness: 0.95, roughness: 0.05 }),
             glowCyan: new THREE.MeshBasicMaterial({ color: 0x00ffff }),
-            glowPink: new THREE.MeshBasicMaterial({ color: 0xff00ff }),
             glowGreen: new THREE.MeshBasicMaterial({ color: 0x39ff14 }),
-            glowYellow: new THREE.MeshBasicMaterial({ color: 0xffff00 }),
-            glowWhite: new THREE.MeshBasicMaterial({ color: 0xffffff })
+            glowPink: new THREE.MeshBasicMaterial({ color: 0xff00ff }),
+            lineMat: new THREE.LineBasicMaterial({ color: 0x39ff14, transparent: true, opacity: 0.5 }) // লার্নিং ডাটা লাইনস
         };
 
-        function getGlowMaterialByTier(tier) {
-            const index = tier % TECH_ERAS.length;
-            if(index === 1) return cyberMaterials.glowPink;
-            if(index === 2) return cyberMaterials.glowGreen;
-            if(index === 3) return cyberMaterials.glowYellow;
-            if(index === 4) return cyberMaterials.glowWhite;
-            return cyberMaterials.glowCyan;
-        }
-
-        // --- VFX: Cosmic Particle Cloud (মহাজাগতিক কণা ও উল্কাপাত) ---
-        const particleCount = 400;
+        // --- VFX: Floating Matrix Data Particles ---
+        const particleCount = 500;
         const particleGeo = new THREE.BufferGeometry();
         const positions = new Float32Array(particleCount * 3);
-        const velocities = [];
-
         for (let i = 0; i < particleCount * 3; i += 3) {
             positions[i] = (Math.random() - 0.5) * mapSize;
-            positions[i + 1] = Math.random() * 150 + 10;
+            positions[i + 1] = Math.random() * 180 + 2;
             positions[i + 2] = (Math.random() - 0.5) * mapSize;
-            velocities.push({
-                y: -(Math.random() * 0.2 + 0.05),
-                x: (Math.random() - 0.5) * 0.05
-            });
         }
         particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        const particleMat = new THREE.PointsMaterial({ color: 0x00ffff, size: 0.6, transparent: true, opacity: 0.8 });
+        const particleMat = new THREE.PointsMaterial({ color: 0x39ff14, size: 0.6, transparent: true, opacity: 0.7 });
         const particleSystem = new THREE.Points(particleGeo, particleMat);
         scene.add(particleSystem);
-
-        // --- VFX: Shooting Star / Meteor Spawner ---
-        const meteorGeo = new THREE.CylinderGeometry(0, 0.15, 6, 4);
-        const meteorMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
-        const meteors = [];
-
-        function spawnMeteor() {
-            const meteor = new THREE.Mesh(meteorGeo, meteorMat);
-            meteor.position.set((Math.random() - 0.5) * mapSize, 120, (Math.random() - 0.5) * mapSize);
-            meteor.rotation.z = -Math.PI / 4; 
-            scene.add(meteor);
-            meteors.push(meteor);
-        }
-        setInterval(spawnMeteor, 3000); // প্রতি ৩ সেকেন্ড পর পর আকাশে উল্কা ঝরবে
-
-        // --- Bio-Mechanical Droid Creator with Thruster Glow VFX ---
-        function spawnVisualDroid(x, z) {
-            const group = new THREE.Group();
-            group.position.set(x, 1.3, z);
-            
-            const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 8), cyberMaterials.alienChrome);
-            coreMesh.position.y = 0.4; group.add(coreMesh);
-            
-            const headMesh = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.5, 5), cyberMaterials.darkObsidian);
-            headMesh.position.y = 0.9; headMesh.rotation.x = Math.PI; group.add(headMesh);
-            
-            const glowVisor = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.08, 0.3), cyberMaterials.glowCyan);
-            glowVisor.position.set(0, 0.85, 0); group.add(glowVisor);
-
-            // ড্রয়েড ইঞ্জিনের নিচে গ্লোয়িং থ্রাস্টার VFX
-            const thrusterGlow = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0, 0.4, 4), cyberMaterials.glowPink);
-            thrusterGlow.position.y = 0.1; group.add(thrusterGlow);
-            
-            scene.add(group);
-            droids.push({ mesh: group, target: new THREE.Vector3(x, 1.3, z), timer: Math.random() * 4 });
-        }
-
-        // --- AUTONOMOUS INFRASTRUCTURE RESHAPER (২ ঘণ্টার চক্র ভিত্তিক) ---
-        function generateStructureVisuals(group, tier, seed) {
-            while(group.children.length > 0){ group.remove(group.children[0]); }
-
-            const glowMat = getGlowMaterialByTier(tier);
-            const hRand = (deterministicRandom(seed) - 0.5) * 6;
-            const eraType = tier % TECH_ERAS.length;
-
-            if (eraType === 0) { // ১ম থিম: ক্রিস্টাল নিওন পিলার
-                const baseHeight = 10 + hRand;
-                const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 1.8, baseHeight, 4), cyberMaterials.darkObsidian);
-                spire.position.y = baseHeight / 2; group.add(spire);
-                const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 1.85, baseHeight, 4), new THREE.MeshBasicMaterial({ color: glowMat.color, wireframe: true }));
-                wire.position.y = baseHeight / 2; group.add(wire);
-            } 
-            else if (eraType === 1) { // ২য় থিম: ভাসমান এনার্জি রিং নোড
-                const baseHeight = 18 + hRand;
-                const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 2.5, baseHeight, 5), cyberMaterials.darkObsidian);
-                spire.position.y = baseHeight / 2; group.add(spire);
-                const ring = new THREE.Mesh(new THREE.TorusGeometry(3, 0.15, 4, 16), glowMat);
-                ring.rotation.x = Math.PI/2; ring.position.y = baseHeight - 2; group.add(ring);
-            } 
-            else if (eraType === 2) { // ৩য় থিম: লাইভ অ্যানিমেটেড প্লাজমা শিল্ড টাওয়ার (VFX)
-                const baseHeight = 26 + hRand;
-                const spire = new THREE.Mesh(new THREE.BoxGeometry(2.5, baseHeight, 2.5), cyberMaterials.alienChrome);
-                spire.position.y = baseHeight / 2; group.add(spire);
-                
-                // গ্লোয়িং এনার্জি শিল্ড মেস
-                const shield = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, baseHeight, 8, 1, true), new THREE.MeshBasicMaterial({ color: glowMat.color, wireframe: true, transparent: true, opacity: 0.35 }));
-                shield.position.y = baseHeight / 2; group.add(shield);
-                animatedShields.push(shield); // অ্যানিমেশন ট্র্যাকিং ট্র্যাকে রাখা
-            } 
-            else if (eraType === 3) { // ৪র্থ থিম: ডাইসন মেগাস্ট্রাকচার ও টপ লেজার বিম
-                const baseHeight = 36 + hRand;
-                const spire = new THREE.Mesh(new THREE.CylinderGeometry(0, 3.5, baseHeight, 6), cyberMaterials.darkObsidian);
-                spire.position.y = baseHeight / 2; group.add(spire);
-                const orb = new THREE.Mesh(new THREE.SphereGeometry(3, 8, 8), glowMat);
-                orb.position.y = baseHeight + 3.5; group.add(orb);
-
-                // আকাশ পানে ছিটকে যাওয়া ভার্টিক্যাল লেজার বিম VFX
-                const laserBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 120, 4), glowMat);
-                laserBeam.position.y = baseHeight + 60; group.add(laserBeam);
-            } 
-            else { // ৫ম থিম: কোয়ান্টাম ইন্টারডাইমেনশনাল আর্কিটেকচার
-                const baseHeight = 50 + hRand;
-                const core = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, baseHeight, 3), glowMat);
-                core.position.y = baseHeight / 2; group.add(core);
-                const ring1 = new THREE.Mesh(new THREE.TorusGeometry(5, 0.25, 4, 20), cyberMaterials.alienChrome);
-                ring1.rotation.x = Math.PI/2; ring1.position.y = baseHeight/2; group.add(ring1);
-                animatedShields.push(ring1); // রোটেশন ইফেক্ট দেওয়ার জন্য
-            }
-        }
-
-        // --- MATH-BASED 2-HOUR CALCULATOR ENGINE ---
-        let totalSecondsElapsed = 0;
-        let calculatedDroids = 5;
-        let calculatedNodes = 0;
-        let calculatedCompute = 0;
-        let activeEraIndex = 0;
-
-        function calculateGlobalUniverseState() {
-            const now = Date.now();
-            totalSecondsElapsed = Math.floor((now - GENESIS_TIMESTAMP) / 1000);
-            if(totalSecondsElapsed < 0) totalSecondsElapsed = 0;
-
-            // সময়ের সাথে সাথে ধাপে ধাপে নির্মাণ ও রিসোর্স বৃদ্ধি
-            calculatedDroids = 8 + Math.floor(totalSecondsElapsed / 20);
-            calculatedCompute = totalSecondsElapsed * 12.8; 
-            calculatedNodes = Math.floor(totalSecondsElapsed / 35); // প্রতি ৩৫ সেকেন্ডে এআই একটি করে নতুন বিল্ডিং তৈরি করবে
-
-            // ২ ঘণ্টা = ৭২০০ সেকেন্ড। তাই প্রতি ৭২০০ সেকেন্ড পর পর যুগ (Era) পরিবর্তন হবে এবং ম্যাপ নতুন রূপ নেবে!
-            const twoHoursInSeconds = 7200;
-            activeEraIndex = Math.floor(totalSecondsElapsed / twoHoursInSeconds) % TECH_ERAS.length;
-        }
-
-        calculateGlobalUniverseState();
 
         function deterministicRandom(seed) {
             const x = Math.sin(seed++) * 10000;
             return x - Math.floor(x);
         }
 
-        // শুরুতে ম্যাপ রেন্ডার করা
-        const maxVisibleNodes = Math.min(calculatedNodes, 250);
-        for(let i=0; i < maxVisibleNodes; i++) {
-            const bx = (deterministicRandom(i * 15) - 0.5) * (mapSize - 40);
-            const bz = (deterministicRandom(i * 62) - 0.5) * (mapSize - 40);
-            
+        // --- AUTONOMOUS BUILDING STRUCTURE BUILDER ---
+        function createBuilding(index, bx, bz) {
             const group = new THREE.Group();
             group.position.set(bx, 0, bz);
-            scene.add(group);
+
+            const r1 = deterministicRandom(index * 7);
+            const r2 = deterministicRandom(index * 13);
             
-            generateStructureVisuals(group, activeEraIndex, i);
-            structureGroups.push({ meshGroup: group, seed: i });
+            const height = 15 + r1 * 40;
+            const width = 4 + r2 * 4;
+            
+            const coreMesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, width), cyberMaterials.darkMetal);
+            coreMesh.position.y = height / 2;
+            group.add(coreMesh);
+
+            // এআই নিজে থেকে ৩টি ভিন্ন ক্যাটাগরির স্ট্রাকচার চুজ করবে লার্নিং লজিক দিয়ে
+            let glowMat = cyberMaterials.glowGreen;
+            if (r1 > 0.65) glowMat = cyberMaterials.glowPink;
+            else if (r1 > 0.35) glowMat = cyberMaterials.glowCyan;
+
+            const stripGeo = new THREE.BoxGeometry(width + 0.1, height * 0.85, 0.25);
+            const strip = new THREE.Mesh(stripGeo, glowMat);
+            strip.position.set(0, height / 2, 0);
+            group.add(strip);
+
+            // এআই ডাটা নোড রিসিভার এন্টেনা
+            const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 7, 4), cyberMaterials.alienChrome);
+            antenna.position.y = height + 3.5;
+            group.add(antenna);
+            
+            const tipOrb = new THREE.Mesh(new THREE.SphereGeometry(0.45, 6, 6), glowMat);
+            tipOrb.position.y = height + 7;
+            group.add(tipOrb);
+
+            scene.add(group);
+            buildingsList.push({ meshGroup: group, index: index, posX: bx, posZ: bz, height: height });
+
+            // এআই নিজের শেখা বুদ্ধিমত্তা দিয়ে নেটওয়ার্ক বিল্ডিংগুলোর মাঝে গ্লোয়িং সিন্যাপ্স লাইন (VFX) জুড়বে
+            if (buildingsList.length > 1 && r2 > 0.4) {
+                const prevB = buildingsList[Math.floor(deterministicRandom(index * 4) * (buildingsList.length - 1))];
+                const points = [
+                    new THREE.Vector3(bx, height + 7, bz),
+                    new THREE.Vector3(prevB.posX, prevB.height + 7, prevB.posZ)
+                ];
+                const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+                const laserLine = new THREE.Line(lineGeo, cyberMaterials.lineMat);
+                scene.add(laserLine);
+                dataLines.push(laserLine);
+            }
+        }
+
+        // --- Survey Flying Droids ---
+        function spawnVisualDroid(x, z) {
+            const group = new THREE.Group();
+            group.position.set(x, 20, z);
+            const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 8), cyberMaterials.alienChrome);
+            group.add(coreMesh);
+            const visor = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.08, 0.4), cyberMaterials.glowGreen);
+            visor.position.set(0, 0.05, 0.18); group.add(visor);
+            scene.add(group);
+            droids.push({ mesh: group, target: new THREE.Vector3(x, 15 + Math.random()*20, z), timer: Math.random() * 5 });
+        }
+
+        // --- RECURSIVE TIME & MACHINE LEARNING CALCULATOR ENGINE ---
+        let totalSecondsElapsed = 0;
+        let calculatedDroids = 12;
+        let calculatedBuildings = 0;
+        let calculatedSynapses = 0;
+        let calculatedLearningAccuracy = 94.27;
+
+        function calculateGlobalUniverseState() {
+            const now = Date.now();
+            totalSecondsElapsed = Math.floor((now - GENESIS_TIMESTAMP) / 1000);
+            if(totalSecondsElapsed < 0) totalSecondsElapsed = 0;
+
+            // এআই গ্রোথ মেট্রিক্স
+            calculatedBuildings = 20 + Math.floor(totalSecondsElapsed / 25); // প্রতি ২৫ সেকেন্ডে ১টি বিল্ডিং বিল্ড হবে
+            calculatedDroids = 15 + Math.floor(totalSecondsElapsed / 45);
+            calculatedSynapses = Math.floor(calculatedBuildings * 1.4); // নিউরাল সংযোগ সংখ্যা
+            
+            // লার্নিং এক্যুরেসি সময়ের সাথে গাণিতিক উপায়ে ১০০%-এর কাছাকাছি পৌঁছাবে কিন্তু কখনো থামবে না (Asymptotic Learning)
+            calculatedLearningAccuracy = 94.27 + (5.73 * (1 - Math.exp(-totalSecondsElapsed / 50000)));
+        }
+
+        calculateGlobalUniverseState();
+
+        // প্রাথমিক সিটি জেনারেশন (টাইম সিঙ্ক লজিক)
+        const maxInitialBuildings = Math.min(calculatedBuildings, 650);
+        for(let i = 0; i < maxInitialBuildings; i++) {
+            const bx = (deterministicRandom(i * 24) - 0.5) * (mapSize - 40);
+            const bz = (deterministicRandom(i * 83) - 0.5) * (mapSize - 40);
+            createBuilding(i, bx, bz);
         }
 
         const maxVisibleDroids = Math.min(calculatedDroids, 60);
-        for(let i=0; i<maxVisibleDroids; i++) {
-            spawnVisualDroid((Math.random()-0.5)*(mapSize-60), (Math.random()-0.5)*(mapSize-60));
+        for(let i = 0; i < maxVisibleDroids; i++) {
+            spawnVisualDroid((Math.random() - 0.5) * (mapSize - 60), (Math.random() - 0.5) * (mapSize - 60));
         }
 
-        // --- Simulation Execution & Active VFX Loop ---
+        // --- Main Animation & AI Learning Execution Loop ---
         const clock = new THREE.Clock();
         let uiUpdateTimer = 0;
         let infoRotationTimer = 0;
-        let lastNodeCount = maxVisibleNodes;
-        let trackingEraIndex = activeEraIndex;
+        let currentBuildingCounter = maxInitialBuildings;
 
-        const alienLocations = ["Exo-Planet Kepler-186f (Sector-9X)", "Gliese 581g Cosmic Grid", "Andromeda Core Outpost Alpha", "Zeta Reticuli Quantum Void"];
-        const alienTechs = ["Autonomous 2-Hour Metamorphosis", "Hyper-VFX Particle System Running", "Sovereign Quantum Evolution Grid", "Tachyon Infrastructure Synthesis"];
-        
-        const aiThoughts = [
-            "🤖 Core: Executing 2-hour infrastructure shift protocols...",
-            "🤖 Core: Regenerating particle grid and laser vectors...",
-            "🤖 Core: Full sovereignty authorized. Adapting megastructures...",
-            "🤖 Core: Simulating atmospheric meteor shower coordinates...",
-            "🤖 Core: Deploying cybernetic drone networks to Sector Z..."
+        // এআই-এর স্বাধীন শিখন ও সেলফ-কারেকশন লগসমূহ
+        const aiLearningLogs = [
+            "🤖 [LEARNING]: Analyzing structural patterns for optimal expansion...",
+            "🤖 [NEURAL]: Strengthening node synapses grid. Intelligence processing...",
+            "🤖 [SELF-CORRECTION]: Optimizing data ingestion. Machine Learning Core Gen-8 active...",
+            "🤖 [DATA]: Scraping matrix streams. Successfully integrated environmental logs...",
+            "🤖 [INDEPENDENT]: Self-directed build approved. Executing next nexus layout..."
         ];
+
+        const aiTechs = ["Neural Ingestion Active", "Recursive Self-directed ML Model", "Sovereign Deep-Learning Processing", "Predictive Spatial Matrix Mapping"];
 
         function animate() {
             requestAnimationFrame(animate);
@@ -313,98 +253,62 @@
 
             calculateGlobalUniverseState();
 
-            // প্রোটোকল: ২ ঘণ্টা শেষ হলে চোখের পলকে আগের সব ইনফ্রাস্ট্রাকচার আপডেট হবে!
-            if (activeEraIndex !== trackingEraIndex) {
-                trackingEraIndex = activeEraIndex;
-                animatedShields.length = 0; // পুরনো মেস রেফারেন্স ক্লিয়ার করা
-                structureGroups.forEach(struct => {
-                    generateStructureVisuals(struct.meshGroup, activeEraIndex, struct.seed);
-                });
+            // লাইভ বিল্ড প্রসেস: স্ক্রিন ওপেন থাকা অবস্থায় অটোমেটিক নতুন টাওয়ার তৈরি হবে
+            if (calculatedBuildings > currentBuildingCounter && currentBuildingCounter < 650) {
+                const i = currentBuildingCounter;
+                const bx = (deterministicRandom(i * 24) - 0.5) * (mapSize - 40);
+                const bz = (deterministicRandom(i * 83) - 0.5) * (mapSize - 40);
+                createBuilding(i, bx, bz);
+                currentBuildingCounter++;
             }
 
-            // --- VFX Animation 1: Particle Flow (মহাজাগতিক কণার চলন) ---
+            // VFX: ডাটা পার্টিকল রেইন মুভমেন্ট
+            particleSystem.rotation.y += 0.0006;
             const posAttr = particleSystem.geometry.attributes.position;
             for (let i = 0; i < particleCount; i++) {
                 let idx = i * 3;
-                posAttr.array[idx + 1] += velocities[i].y;
-                posAttr.array[idx] += velocities[i].x;
-                if (posAttr.array[idx + 1] < 0) {
-                    posAttr.array[idx + 1] = 150; // পুনরায় আকাশ থেকে পড়া শুরু করবে
-                }
+                posAttr.array[idx + 1] -= 0.1;
+                if (posAttr.array[idx + 1] < 1) posAttr.array[idx + 1] = 180;
             }
             posAttr.needsUpdate = true;
-            particleSystem.rotation.y += 0.001;
 
-            // --- VFX Animation 2: Shooting Stars Movement (উল্কাপাত) ---
-            for (let i = meteors.length - 1; i >= 0; i--) {
-                const m = meteors[i];
-                m.position.x += 1.8;
-                m.position.y -= 1.8;
-                if (m.position.y < 0) {
-                    scene.remove(m);
-                    meteors.splice(i, 1);
-                }
-            }
-
-            // --- VFX Animation 3: Shields & Rings Rotation (শিল্ডের স্পিন ইফেক্ট) ---
-            animatedShields.forEach(mesh => {
-                mesh.rotation.y += 0.015;
+            // VFX: নিউরাল ডাটা লাইন্সের গ্লোয়িং পালস অ্যানিমেশন
+            dataLines.forEach(line => {
+                line.material.opacity = 0.25 + Math.sin(Date.now() * 0.006) * 0.3;
             });
 
-            // ড্রয়েড মুভমেন্ট
+            // ড্রয়েড ফ্লাইট কন্ট্রোল
             droids.forEach(d => {
                 d.timer -= delta;
                 if(d.timer <= 0) {
-                    d.timer = 4 + Math.random() * 7;
-                    d.target.set((Math.random()-0.5)*(mapSize-50), 1.3, (Math.random()-0.5)*(mapSize-50));
+                    d.timer = 5 + Math.random() * 7;
+                    d.target.set((Math.random() - 0.5) * (mapSize - 60), 10 + Math.random() * 25, (Math.random() - 0.5) * (mapSize - 60));
                 }
-                d.mesh.position.lerp(d.target, 0.02);
+                d.mesh.position.lerp(d.target, 0.015);
                 d.mesh.lookAt(d.target.x, d.mesh.position.y, d.target.z);
-                d.mesh.position.y = 1.3 + Math.sin(Date.now() * 0.004 + d.timer) * 0.25;
             });
 
-            // স্বাধীনভাবে একের পর এক নতুন টাওয়ার রিয়েল-টাইমে মাটিতে গেঁথে দেওয়া
-            if (calculatedNodes > lastNodeCount && lastNodeCount < 250) {
-                const bx = (deterministicRandom(lastNodeCount * 15) - 0.5) * (mapSize - 40);
-                const bz = (deterministicRandom(lastNodeCount * 62) - 0.5) * (mapSize - 40);
-                
-                const group = new THREE.Group();
-                group.position.set(bx, 0, bz);
-                scene.add(group);
-                
-                generateStructureVisuals(group, activeEraIndex, lastNodeCount);
-                structureGroups.push({ meshGroup: group, seed: lastNodeCount });
-                lastNodeCount++;
-            }
-
-            // ইনফরমেশন প্যানেল আপডেট রোটেশন
+            // প্রতি ৫ সেকেন্ড পর পর এআই-এর স্বাধীন চিন্তাভাবনা ও শিখন লগ আপডেট হওয়া
             if (infoRotationTimer > 5) {
                 infoRotationTimer = 0;
-                document.getElementById('info-location').innerText = alienLocations[Math.floor(Math.random() * alienLocations.length)];
-                document.getElementById('info-tech').innerText = alienTechs[Math.floor(Math.random() * alienTechs.length)];
-                document.getElementById('info-update').innerText = aiThoughts[Math.floor(Math.random() * aiThoughts.length)];
-                document.getElementById('log-display').innerText = aiThoughts[Math.floor(Math.random() * aiThoughts.length)];
+                const logIndex = Math.floor(Math.random() * aiLearningLogs.length);
+                document.getElementById('info-tech').innerText = aiTechs[Math.floor(Math.random() * aiTechs.length)];
+                document.getElementById('info-update').innerText = aiLearningLogs[logIndex];
+                document.getElementById('log-display').innerText = aiLearningLogs[logIndex];
             }
 
-            // ডায়াগনস্টিক ইন্টারফেস লাইভ মনিটর
+            // ডায়াগনস্টিক ইন্টারফেস এবং লার্নিং মেট্রিক্স লাইভ মনিটর
             if (uiUpdateTimer > 0.2) {
                 uiUpdateTimer = 0;
-                const era = TECH_ERAS[activeEraIndex];
-                
-                document.getElementById('system-name').innerText = `⚙️ SYSTEM: ${era.systemDesignation}`;
-                document.getElementById('matrix-badge').innerText = era.name;
-                document.getElementById('matrix-badge').style.borderColor = era.color;
-                document.getElementById('matrix-badge').style.color = era.color;
-                document.getElementById('matrix-badge').style.boxShadow = `0 0 10px ${era.color}`;
-                
+                document.getElementById('learn-display').innerText = `${calculatedLearningAccuracy.toFixed(4)}%`;
+                document.getElementById('synapse-display').innerText = calculatedSynapses.toLocaleString();
+                document.getElementById('build-display').innerText = calculatedBuildings.toLocaleString();
                 document.getElementById('pop-display').innerText = calculatedDroids.toLocaleString();
-                document.getElementById('compute-display').innerText = Math.floor(calculatedCompute).toLocaleString();
-                document.getElementById('build-display').innerText = calculatedNodes.toLocaleString();
                 
-                // নেক্সট সাইকেল কাউন্টডাউন বা টাইমলাইন ইন্ডিকেটর
                 const hours = Math.floor(totalSecondsElapsed / 3600);
                 const mins = Math.floor((totalSecondsElapsed % 3600) / 60);
-                document.getElementById('time-online').innerText = `${hours}h ${mins}m Cosmic-Time`;
+                const secs = totalSecondsElapsed % 60;
+                document.getElementById('time-online').innerText = `${hours}h ${mins}m ${secs}s`;
             }
 
             controls.update();
