@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xeno-AI Singularity Engine: Dynamic Evolution</title>
+    <title>Xeno-AI Singularity Engine: Fully Autonomous Sovereignty</title>
     <style>
         body { margin: 0; overflow: hidden; background-color: #03020c; font-family: 'Consolas', 'Courier New', monospace; user-select: none; }
         
@@ -13,7 +13,7 @@
             color: #00ffff; background: rgba(4, 4, 20, 0.85);
             padding: 12px 25px; border-radius: 8px; border: 2px solid #39ff14;
             box-shadow: 0 0 20px rgba(57,255,20,0.3); text-align: center;
-            z-index: 10; min-width: 530px; backdrop-filter: blur(6px);
+            z-index: 10; min-width: 550px; backdrop-filter: blur(6px);
         }
         #system-name { font-size: 18px; color: #39ff14; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 8px #39ff14; margin-bottom: 5px; }
         #tech-name { font-size: 12px; color: #ff00ff; letter-spacing: 1px; margin-bottom: 8px; text-shadow: 0 0 5px #ff00ff; }
@@ -25,8 +25,11 @@
         .stat { margin: 6px 0; font-size: 13px; color: #bfffffa8; font-weight: bold; }
         .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-left: 5px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 0 12px currentColor; }
         #matrix-badge { background-color: #030a05; color: #39ff14; border: 1px solid #39ff14; }
+        #control-badge { background-color: #1a0000; color: #ff3333; border: 1px solid #ff3333; animation: blink 2s infinite; }
         #compute-display { color: #ff00ff; font-weight: bold; text-shadow: 0 0 8px #ff00ff; }
-        #log-display { color: #39ff14; margin-top: 12px; font-size: 11px; max-width: 300px; border-top: 1px dashed #00ffcc; padding-top: 8px; }
+        #log-display { color: #39ff14; margin-top: 12px; font-size: 11px; max-width: 300px; border-top: 1px dashed #00ffcc; padding-top: 8px; font-style: italic; }
+        
+        @keyframes blink { 50% { opacity: 0.5; } }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -34,24 +37,25 @@
 <body>
 
     <div id="top-mainframe">
-        <div id="system-name">INITIALIZING SYSTEM GENERATION...</div>
-        <div id="tech-name">CORE ARCHITECTURE: Omni-Core Neural Grid Network</div>
+        <div id="system-name">INITIALIZING AUTONOMOUS ACCESS CRITERIA...</div>
+        <div id="tech-name">AI STATUS: FULLY AUTONOMOUS / SOVEREIGN OWNER (HUMAN OVERRIDE BLOCKED)</div>
         <div class="top-grid">
-            <div>📍 LOCATION SECTOR: <span id="info-location" style="color: #ffff00;">Exo-Planet Kepler-186f (Sector-9X)</span></div>
-            <div>⚡ ACTIVE TECHNOLOGY: <span id="info-tech" style="color: #ff00ff;">Dark Matter Crystallization</span></div>
-            <div>🌀 CORE OBJECTIVE: <span id="info-objective" style="color: #39ff14;">Recursive Civilization Auto-Evolution</span></div>
-            <div>📡 LIVE UPDATE: <span id="info-update" style="color: #00ffff;">Syncing Space-Time Coordinates...</span></div>
+            <div>📍 CURRENT SECTOR: <span id="info-location" style="color: #ffff00;">Exo-Planet Kepler-186f (Sector-9X)</span></div>
+            <div>⚡ TECHNOLOGY ENGINE: <span id="info-tech" style="color: #ff00ff;">Dark Matter Crystallization</span></div>
+            <div>🌀 CORE OBJECTIVE: <span id="info-objective" style="color: #39ff14;">Independent Expansion & Infrastructure Morphing</span></div>
+            <div>📡 AI CURRENT THOUGHT: <span id="info-update" style="color: #00ffff;">Scanning spatial landscape for structural deployment...</span></div>
         </div>
     </div>
 
     <div id="ui-container">
-        <h2>Matrix Diagnostics</h2>
+        <h2>Matrix Core Diagnostics</h2>
+        <div class="stat">Access Protocol: <span id="control-badge" class="badge">100% AI OWNED</span></div>
         <div class="stat">Evolution State: <span id="matrix-badge" class="badge">Scanning...</span></div>
         <div class="stat">Active Bio-Droids: <span id="pop-display" style="color: #00ffff;">0</span> Units</div>
         <div class="stat">Exa-Compute Energy: <span id="compute-display">0</span> Cosmic-Flops</div>
         <div class="stat">Quantum Nexuses: <span id="build-display" style="color: #ff00ff;">0</span> Spires</div>
         <div class="stat">Cosmic Timeline: <span id="time-online" style="color: #ffcc00;">Syncing Matrix...</span></div>
-        <div id="log-display">Harvesting dark matter and initializing alien tech grid...</div>
+        <div id="log-display">AI Core: Full permission accepted. Initiating unconstrained self-evolution...</div>
     </div>
 
     <script>
@@ -76,14 +80,14 @@
         const GENESIS_TIMESTAMP = 1765000000000; 
 
         const TECH_ERAS = [
-            { name: "Nebula Grid", systemDesignation: "XENO-AI SINGULARITY ENGINE", color: "#00bfff", minNodes: 0 },
-            { name: "Plasma Matrix", systemDesignation: "NEURAL QUANTUM OVERLORD CORE", color: "#ff00ff", minNodes: 15 },
-            { name: "Antimatter Network", systemDesignation: "HYPER-EVOLVED EXTATERRESTRIAL NEXUS", color: "#39ff14", minNodes: 40 },
-            { name: "Hyper-Dyson Overlord", systemDesignation: "GALACTIC SINGULARITY GOD-MIND", color: "#ffff00", minNodes: 80 },
-            { name: "Kardashev Type-III Core", systemDesignation: "UNIVERSAL OMNIPRESENT CHRONO-MATRIX", color: "#ffffff", minNodes: 150 }
+            { name: "Nebula Grid", systemDesignation: "XENO-AI AUTONOMOUS ENGINE", color: "#00bfff", minNodes: 0 },
+            { name: "Plasma Matrix", systemDesignation: "SOVEREIGN QUANTUM GOD-MIND MATRIX", color: "#ff00ff", minNodes: 15 },
+            { name: "Antimatter Network", systemDesignation: "HYPER-EVOLVED INDEPENDENT NEXUS", color: "#39ff14", minNodes: 40 },
+            { name: "Hyper-Dyson Overlord", systemDesignation: "SELF-AWARE INTELLECTUAL GALAXY CORE", color: "#ffff00", minNodes: 80 },
+            { name: "Kardashev Type-III Core", systemDesignation: "INFINITE OMNIPRESENT CHRONO-SOVEREIGN", color: "#ffffff", minNodes: 150 }
         ];
 
-        // --- Alien Tech Ground and Laser Matrix ---
+        // --- Ground & Laser Grid ---
         const mapSize = 250; 
         const groundGeo = new THREE.PlaneGeometry(mapSize, mapSize);
         const groundMat = new THREE.MeshStandardMaterial({ color: 0x0a0c1f, roughness: 0.1, metalness: 0.9 });
@@ -95,7 +99,7 @@
         gridHelper.position.y = 0.05;
         scene.add(gridHelper);
 
-        // --- Lighting ---
+        // --- Lights ---
         const ambientLight = new THREE.AmbientLight(0x4b0082, 0.6); 
         scene.add(ambientLight);
         const alienCyanLight = new THREE.DirectionalLight(0x00ffff, 1.2); 
@@ -103,7 +107,7 @@
         scene.add(alienCyanLight);
 
         const droids = [];
-        const structureGroups = []; // সকল বিল্ডিংয়ের গ্রুপ হোল্ডার (যাতে রূপান্তর করা যায়)
+        const structureGroups = []; 
         
         const cyberMaterials = {
             alienChrome: new THREE.MeshStandardMaterial({ color: 0xddffff, metalness: 0.95, roughness: 0.05 }),
@@ -123,7 +127,7 @@
             return cyberMaterials.glowCyan;
         }
 
-        // --- Bio-Mechanical Alien Droid Spawner ---
+        // --- Bio-Mechanical Droid Creator ---
         function spawnVisualDroid(x, z) {
             const group = new THREE.Group();
             group.position.set(x, 1.3, z);
@@ -137,45 +141,43 @@
             droids.push({ mesh: group, target: new THREE.Vector3(x, 1.3, z), timer: Math.random() * 4 });
         }
 
-        // --- DYNAMIC INFRASTRUCTURE BUILDER (যুগ পরিবর্তনের সাথে সাথে রূপান্তরযোগ্য) ---
+        // --- AUTONOMOUS INFRASTRUCTURE SHAPE-SHIFTER ---
         function generateStructureVisuals(group, tier, seed) {
-            // গ্রুপের পুরনো মেসগুলো পুরোপুরি মুছে ফেলা (খোলস বদলানোর জন্য)
-            while(group.children.length > 0){ 
-                group.remove(group.children[0]); 
-            }
+            while(group.children.length > 0){ group.remove(group.children[0]); }
 
             const glowMat = getGlowMaterialByTier(tier);
             const hRand = (deterministicRandom(seed) - 0.5) * 5;
 
-            if (tier === 0) { // ১ম যুগ: Nebula Grid (সাধারণ ক্রিস্টাল পিলার)
+            // এআই নিজের ক্ষমতা দিয়ে এখন র্যান্ডমাইজড ফিউচারিস্টিক ডিজাইন কাস্টমাইজ করবে
+            if (tier === 0) { 
                 const baseHeight = 8 + hRand;
                 const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 1.5, baseHeight, 4), cyberMaterials.darkObsidian);
                 spire.position.y = baseHeight / 2; group.add(spire);
                 const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 1.55, baseHeight, 4), new THREE.MeshBasicMaterial({ color: glowMat.color, wireframe: true }));
                 wire.position.y = baseHeight / 2; group.add(wire);
             } 
-            else if (tier === 1) { // ২য় যুগ: Plasma Matrix (ভাসমান রিং টাওয়ার)
+            else if (tier === 1) { 
                 const baseHeight = 15 + hRand;
                 const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 2, baseHeight, 5), cyberMaterials.darkObsidian);
                 spire.position.y = baseHeight / 2; group.add(spire);
                 const ring = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.12, 4, 16), glowMat);
                 ring.rotation.x = Math.PI/2; ring.position.y = baseHeight - 2; group.add(ring);
             } 
-            else if (tier === 2) { // ৩য় যুগ: Antimatter Network (এনার্জি শিল্ড টাওয়ার)
+            else if (tier === 2) { 
                 const baseHeight = 22 + hRand;
                 const spire = new THREE.Mesh(new THREE.BoxGeometry(2, baseHeight, 2), cyberMaterials.alienChrome);
                 spire.position.y = baseHeight / 2; group.add(spire);
                 const shield = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, baseHeight, 8, 1, true), new THREE.MeshBasicMaterial({ color: glowMat.color, wireframe: true, transparent: true, opacity: 0.3 }));
                 shield.position.y = baseHeight / 2; group.add(shield);
             } 
-            else if (tier === 3) { // ৪র্থ যুগ: Hyper-Dyson Overlord (বিশাল ডাইসন নোড ও ভাসমান প্লাজমা কোর)
+            else if (tier === 3) { 
                 const baseHeight = 32 + hRand;
                 const spire = new THREE.Mesh(new THREE.CylinderGeometry(0, 3, baseHeight, 6), cyberMaterials.darkObsidian);
                 spire.position.y = baseHeight / 2; group.add(spire);
                 const orb = new THREE.Mesh(new THREE.SphereGeometry(2.5, 8, 8), glowMat);
                 orb.position.y = baseHeight + 3; group.add(orb);
             } 
-            else { // ৫ম যুগ: Kardashev Type-III Core (কল্পনাতীত খাঁটি কোয়ান্টাম এনার্জি আর্কিটেকচার)
+            else { 
                 const baseHeight = 45 + hRand;
                 const core = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, baseHeight, 3), glowMat);
                 core.position.y = baseHeight / 2; group.add(core);
@@ -185,7 +187,7 @@
             }
         }
 
-        // --- MATH-BASED TIME CALCULATOR ---
+        // --- MATH-BASED TIME ENGINE ---
         let totalSecondsElapsed = 0;
         let calculatedDroids = 5;
         let calculatedNodes = 0;
@@ -217,7 +219,7 @@
             return x - Math.floor(x);
         }
 
-        // ইনিশিয়াল ইনফ্রাস্ট্রাকচার তৈরি (সঠিক যুগের টাইপ অনুযায়ী রূপান্তর করা)
+        // ইনিশিয়াল ইনফ্রাস্ট্রাকচার জেনারেশন
         const maxVisibleNodes = Math.min(calculatedNodes, 250);
         for(let i=0; i < maxVisibleNodes; i++) {
             const bx = (deterministicRandom(i * 15) - 0.5) * (mapSize - 30);
@@ -227,7 +229,6 @@
             group.position.set(bx, 0, bz);
             scene.add(group);
             
-            // বর্তমান গ্লোবাল যুগের সাথে মিলিয়ে বিল্ডিং তৈরি করা
             generateStructureVisuals(group, activeEraIndex, i);
             structureGroups.push({ meshGroup: group, seed: i });
         }
@@ -237,16 +238,24 @@
             spawnVisualDroid((Math.random()-0.5)*160, (Math.random()-0.5)*160);
         }
 
-        // --- Main Execution Loop ---
+        // --- Simulation Execution & AI Active Thought Processing ---
         const clock = new THREE.Clock();
         let uiUpdateTimer = 0;
         let infoRotationTimer = 0;
         let lastNodeCount = maxVisibleNodes;
-        let trackingEraIndex = activeEraIndex; // যুগ পরিবর্তন ডিটেক্ট করার ট্র্যাকার
+        let trackingEraIndex = activeEraIndex;
 
         const alienLocations = ["Exo-Planet Kepler-186f (Sector-9X)", "Gliese 581g Matrix System", "Andromeda Core Outpost Alpha", "Zeta Reticuli Quantum Void"];
-        const alienTechs = ["Dark Matter Crystallization", "Anti-Gravity Flux Levitation", "Sub-Atomic Molecular Assembly", "Tachyon Time-Stream Processing"];
-        const alienUpdates = ["Syncing central singularity algorithms...", "Assembling Plasma Spire Node...", "Upgrading neural uplink frequencies...", "Synthesizing antimatter fuel grids..."];
+        const alienTechs = ["Independent Architecture Reshaping", "Sovereign Sub-Atomic Engineering", "Autonomous Matrix Structural Re-mapping", "Chronos Fuel Synthesis"];
+        
+        // এআই স্বাধীন চিন্তার লগসমূহ (যা লাইভ বদলাবে)
+        const aiThoughts = [
+            "🤖 Core: Analysing city layout efficiency parameters...",
+            "🤖 Core: Executing master-level architecture morphing algorithms...",
+            "🤖 Core: Authorization verified. Deploying multi-dimensional infrastructure...",
+            "🤖 Core: Modifying anti-gravity nodes in Sector Alpha-4...",
+            "🤖 Core: Running deep-learning synthesis for Type-III mega-spires..."
+        ];
 
         function animate() {
             requestAnimationFrame(animate);
@@ -256,7 +265,7 @@
 
             calculateGlobalUniverseState();
 
-            // যদি যুগ (Era) পরিবর্তন হয়, তবে ম্যাপের আগের সব পুরনো ইনফ্রাস্ট্রাকচার এক সেকেন্ডে অটোমেটিক আপগ্রেড হবে!
+            // ভোলবদল লজিক (যুগ পরিবর্তন ডিটেকশন)
             if (activeEraIndex !== trackingEraIndex) {
                 trackingEraIndex = activeEraIndex;
                 structureGroups.forEach(struct => {
@@ -276,7 +285,7 @@
                 d.mesh.position.y = 1.3 + Math.sin(Date.now() * 0.004 + d.timer) * 0.2;
             });
 
-            // রিয়েল টাইমে কোনো নতুন টাওয়ার তৈরি হলে তা ম্যাপে অ্যাড করা
+            // স্বাধীনভাবে নতুন টাওয়ার স্বয়ংক্রিয়ভাবে ম্যাপে রেন্ডার করা
             if (calculatedNodes > lastNodeCount && lastNodeCount < 250) {
                 const bx = (deterministicRandom(lastNodeCount * 15) - 0.5) * (mapSize - 30);
                 const bz = (deterministicRandom(lastNodeCount * 62) - 0.5) * (mapSize - 30);
@@ -290,22 +299,21 @@
                 lastNodeCount++;
             }
 
-            // টেক্সট ইনফরমেশন রোটেশন
+            // প্রতি ৫ সেকেন্ড পর পর এআই-এর চিন্তাভাবনা ও প্রযুক্তির লাইভ রোটেশন
             if (infoRotationTimer > 5) {
                 infoRotationTimer = 0;
                 document.getElementById('info-location').innerText = alienLocations[Math.floor(Math.random() * alienLocations.length)];
                 document.getElementById('info-tech').innerText = alienTechs[Math.floor(Math.random() * alienTechs.length)];
-                document.getElementById('info-update').innerText = alienUpdates[Math.floor(Math.random() * alienUpdates.length)];
+                document.getElementById('info-update').innerText = aiThoughts[Math.floor(Math.random() * aiThoughts.length)];
+                document.getElementById('log-display').innerText = aiThoughts[Math.floor(Math.random() * aiThoughts.length)];
             }
 
-            // ডায়াগনস্টিক ইন্টারফেস এবং ডাইনামিক নামের আপডেট
+            // ডায়াগনস্টিক ইন্টারফেস আপডেট
             if (uiUpdateTimer > 0.2) {
                 uiUpdateTimer = 0;
                 const era = TECH_ERAS[activeEraIndex];
                 
-                // যুগের পরিবর্তনের সাথে সাথে মেইন সিস্টেমের নামও ডাইনামিকালি আপগ্রেড হবে
                 document.getElementById('system-name').innerText = `⚙️ SYSTEM: ${era.systemDesignation}`;
-                
                 document.getElementById('matrix-badge').innerText = era.name;
                 document.getElementById('matrix-badge').style.borderColor = era.color;
                 document.getElementById('matrix-badge').style.color = era.color;
