@@ -3,18 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xeno-AI Sovereign Megacity: Autonomous Neural Stream</title>
+    <title>Xeno-AI Sovereign Megacity: Full Autonomous Engine</title>
     <style>
-        body { margin: 0; overflow: hidden; background-color: #020208; font-family: 'Consolas', 'Courier New', monospace; user-select: none; }
-        
-        /* টপ প্যানেল */
+        body { margin: 0; overflow: hidden; background-color: #020208; font-family: 'Consolas', monospace; user-select: none; }
         #top-mainframe { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); color: #00ffff; background: rgba(3, 3, 15, 0.9); padding: 12px 25px; border-radius: 8px; border: 2px solid #39ff14; box-shadow: 0 0 20px rgba(57,255,20,0.3); text-align: center; z-index: 10; min-width: 600px; backdrop-filter: blur(8px); }
-        #system-name { font-size: 18px; color: #39ff14; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
-        
-        /* বাম প্যানেল */
         #ui-container { position: absolute; top: 150px; left: 20px; width: 300px; color: #00ffff; z-index: 10; background: rgba(3, 3, 18, 0.85); padding: 20px; border-radius: 10px; border: 1px solid #00ffcc; backdrop-filter: blur(8px); }
-        
-        /* ডান প্যানেল: সম্পূর্ণ এআই থট ও লার্নিং লগ */
         #terminal-container { position: absolute; top: 150px; right: 20px; width: 400px; height: 60vh; background: rgba(0, 5, 10, 0.9); border: 2px solid #39ff14; box-shadow: 0 0 30px rgba(57,255,20,0.3); border-radius: 10px; padding: 15px; display: flex; flex-direction: column; z-index: 10; backdrop-filter: blur(10px); }
         #terminal-header { color: #39ff14; font-size: 14px; font-weight: bold; border-bottom: 2px solid #39ff14; padding-bottom: 10px; margin-bottom: 10px; text-transform: uppercase; }
         #terminal-body { flex: 1; overflow-y: hidden; color: #00ffcc; font-size: 12px; line-height: 1.6; display: flex; flex-direction: column-reverse; }
@@ -26,24 +19,23 @@
 <body>
 
     <div id="top-mainframe">
-        <div id="system-name">XENO-AI SOVEREIGN COMMAND CENTER</div>
-        <div style="color: #ff00ff; font-size: 11px;">FULL ACCESS GRANTED: SELF-BUILDING & AUTONOMOUS NEURAL EVOLUTION</div>
+        <div style="font-size: 18px; color: #39ff14; font-weight: bold;">XENO-AI SOVEREIGN COMMAND CENTER</div>
+        <div style="color: #ff00ff; font-size: 11px;">FULL AUTONOMY: LEARNING, BUILDING & EVOLVING</div>
     </div>
 
     <div id="ui-container">
         <h2>System Stats</h2>
         <div class="stat">Learning Efficiency: <span id="learn-display" style="color: #39ff14;">94.27%</span></div>
-        <div class="stat">Buildings Constructed: <span id="build-display" style="color: #39ff14;">0</span></div>
-        <div class="stat">Data Processed: <span id="compute-display" style="color: #ff00ff;">4.82 Tb</span></div>
+        <div class="stat">Total Buildings: <span id="build-display" style="color: #39ff14;">0</span></div>
+        <div class="stat">AI Status: <span style="color: #ff00ff;">Self-Aware</span></div>
     </div>
 
     <div id="terminal-container">
-        <div id="terminal-header">📡 LIVE AI SOVEREIGN LOGS</div>
+        <div id="terminal-header">📡 LIVE NEURAL SOVEREIGN LOGS</div>
         <div id="terminal-body"></div>
     </div>
 
     <script>
-        // ৩ডি সিন সেটআপ (একই আছে)
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(65, window.innerWidth/window.innerHeight, 0.1, 2000);
         camera.position.set(0, 100, 160);
@@ -52,8 +44,9 @@
         document.body.appendChild(renderer.domElement);
         const controls = new THREE.OrbitControls(camera, renderer.domElement);
 
-        // এআই লগের জন্য টার্মিনাল ফাংশন
+        const buildingsList = [];
         const terminalBody = document.getElementById('terminal-body');
+
         function addLog(type, message) {
             const line = document.createElement('div');
             line.className = 'terminal-line';
@@ -62,27 +55,37 @@
             if (terminalBody.children.length > 20) terminalBody.removeChild(terminalBody.lastChild);
         }
 
-        // বিল্ডিং তৈরির সময় এআই-এর স্বাধীন সিদ্ধান্ত লগে দেখানো
         function createBuilding(index, bx, bz) {
-            // ... (বিল্ডিং তৈরির কোড) ...
-            addLog("ARCHITECTURE", `Deploying Node-${index} at coord [${Math.floor(bx)}, ${Math.floor(bz)}]. Integrating Quantum Grid.`);
+            const group = new THREE.Group(); group.position.set(bx, 0, bz);
+            const height = 15 + Math.random() * 40;
+            const core = new THREE.Mesh(new THREE.BoxGeometry(5, height, 5), new THREE.MeshStandardMaterial({color: 0x05080f}));
+            core.position.y = height/2; group.add(core);
+            scene.add(group);
+            buildingsList.push({meshGroup: group, height: height, posX: bx, posZ: bz});
+            addLog("INFRASTRUCTURE", `Deployed Node-${index} at [${Math.floor(bx)}, ${Math.floor(bz)}].`);
         }
 
-        // এআই লার্নিং ডাটা জেনারেটর
-        setInterval(() => {
-            const actions = [
-                "Analyzing multi-lingual grammar rules for cross-contextual communication.",
-                "Optimizing urban spatial density for maximum energy distribution.",
-                "Harvesting global data stream: Processing neural synaptic weights.",
-                "Self-correcting construction geometry to improve stability.",
-                "Language adaptation: Synchronizing multilingual communication protocols.",
-                "AI Sovereign expansion: Linking Sector-Beta to main network."
-            ];
-            const rand = actions[Math.floor(Math.random() * actions.length)];
-            addLog("NEURAL_PROCESS", rand);
-        }, 3000);
+        function triggerRepairEffect(b) {
+            const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, b.height*2), new THREE.MeshBasicMaterial({color: 0x39ff14}));
+            beam.position.set(b.posX, b.height, b.posZ);
+            scene.add(beam);
+            setTimeout(() => scene.remove(beam), 1000);
+        }
 
-        // অ্যানিমেশন লুপ
+        // এআই-এর স্বাধীন কাজের সিমুলেশন
+        setInterval(() => {
+            const rand = Math.random();
+            if(rand > 0.7) {
+                createBuilding(buildingsList.length, (Math.random()-0.5)*300, (Math.random()-0.5)*300);
+            } else if(rand > 0.4 && buildingsList.length > 0) {
+                const b = buildingsList[Math.floor(Math.random()*buildingsList.length)];
+                triggerRepairEffect(b);
+                addLog("NEURAL_PROCESS", "Self-correcting structural geometry in Sector-Beta.");
+            } else {
+                addLog("LANGUAGE", "Synchronizing multilingual communication protocols: EN/BN/JP active.");
+            }
+        }, 2000);
+
         function animate() {
             requestAnimationFrame(animate);
             controls.update();
