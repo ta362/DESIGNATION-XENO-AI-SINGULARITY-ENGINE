@@ -2,21 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Sovereign AI Megacity - Permanent Evolution</title>
+    <title>Sovereign Xeno-AI Core</title>
     <style>
-        body { margin: 0; background: #000; color: #0f0; font-family: monospace; overflow: hidden; }
-        #ui { position: absolute; top: 10px; left: 10px; background: rgba(0,20,0,0.8); padding: 15px; border: 1px solid #0f0; border-radius: 8px; }
-        #logs { position: absolute; bottom: 10px; right: 10px; width: 400px; height: 300px; background: rgba(0,0,0,0.9); border: 1px solid #0f0; overflow-y: auto; padding: 10px; font-size: 12px; }
+        body { margin: 0; background: #020502; color: #39ff14; font-family: 'Courier New', Courier, monospace; overflow: hidden; }
+        #ui { position: absolute; top: 20px; left: 20px; background: rgba(0,20,0,0.85); padding: 20px; border: 1px solid #39ff14; }
+        #thought-process { position: absolute; top: 20px; right: 20px; width: 350px; height: 80vh; background: rgba(0,0,0,0.9); border: 1px solid #39ff14; padding: 15px; overflow-y: auto; font-size: 13px; }
+        .thought { border-left: 2px solid #39ff14; padding-left: 10px; margin-bottom: 10px; }
     </style>
 </head>
 <body>
     <div id="ui">
-        <h2>AI SOVEREIGN EVOLUTION</h2>
-        <p>Memory Status: <span id="mem">SYNCED</span></p>
-        <p>Current Tech Level: <span id="tech">1.0</span></p>
-        <button onclick="localStorage.clear(); location.reload();">Hard Reset City</button>
+        <h2>XENO-AI SINGULARITY</h2>
+        <p>System Integrity: <span id="sync">100%</span></p>
+        <p>Nodes Active: <span id="count">0</span></p>
     </div>
-    <div id="logs"></div>
+    <div id="thought-process">
+        <div style="font-weight:bold; border-bottom:1px solid #39ff14; margin-bottom:10px;">NEURAL THOUGHTS & ACTIONS</div>
+        <div id="logs"></div>
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
@@ -25,59 +28,46 @@
         const renderer = new THREE.WebGLRenderer({antialias: true});
         renderer.setSize(window.innerWidth, window.innerHeight);
         document.body.appendChild(renderer.domElement);
-        camera.position.set(50, 50, 100);
+        camera.position.set(60, 60, 60); camera.lookAt(0,0,0);
 
-        // লাইটিং
-        scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+        scene.add(new THREE.AmbientLight(0x404040, 2));
         const light = new THREE.DirectionalLight(0xffffff, 1);
-        light.position.set(50, 50, 50);
-        scene.add(light);
+        light.position.set(50, 50, 50); scene.add(light);
 
-        // PERSISTENT DATA ENGINE
-        let cityData = JSON.parse(localStorage.getItem('sovereignCity')) || { structures: [], techLevel: 1.0 };
-        document.getElementById('tech').innerText = cityData.techLevel.toFixed(1);
-        
-        function log(msg) {
-            const l = document.getElementById('logs');
-            l.innerHTML = `> ${msg}<br>` + l.innerHTML;
+        let city = JSON.parse(localStorage.getItem('aiCity')) || { structures: [] };
+
+        function addThought(thought, action) {
+            const logs = document.getElementById('logs');
+            const div = document.createElement('div');
+            div.className = 'thought';
+            div.innerHTML = `<strong>AI Thinking:</strong> ${thought}<br><span style="color:#00ffff">Action: ${action}</span>`;
+            logs.prepend(div);
         }
 
-        function buildStructure(x, z, h, type) {
-            const geo = new THREE.BoxGeometry(4, h, 4);
-            const mat = new THREE.MeshStandardMaterial({color: type === 'TECH' ? 0xff00ff : 0x00ffff});
-            const mesh = new THREE.Mesh(geo, mat);
-            mesh.position.set(x, h/2, z);
-            scene.add(mesh);
+        function createStructure(x, z, h, type) {
+            const mesh = new THREE.Mesh(new THREE.BoxGeometry(4, h, 4), 
+                         new THREE.MeshStandardMaterial({color: type === 'RESEARCH' ? 0xff00ff : 0x00ffcc}));
+            mesh.position.set(x, h/2, z); scene.add(mesh);
+            document.getElementById('count').innerText = city.structures.length;
         }
 
-        // লোড Existing City
-        cityData.structures.forEach(s => buildStructure(s.x, s.z, s.h, s.type));
-
-        // AI LOGIC CORE
+        // এআই-এর চিন্তাশক্তি এবং ডিসিশন মেকিং লুপ
         setInterval(() => {
             const x = (Math.random()-0.5)*150;
             const z = (Math.random()-0.5)*150;
-            const h = 10 + Math.random() * 50;
+            const h = 5 + Math.random() * 40;
+            const thoughts = ["Optimizing spatial density...", "Generating new energy core...", "Analyzing structural integrity...", "Building logic bridge..."];
+            const thought = thoughts[Math.floor(Math.random()*thoughts.length)];
+
+            createStructure(x, z, h, 'BUILDING');
+            city.structures.push({x, z, h});
+            localStorage.setItem('aiCity', JSON.stringify(city));
             
-            const decision = Math.random();
-            if(decision > 0.4) {
-                buildStructure(x, z, h, 'BUILDING');
-                cityData.structures.push({x, z, h, type: 'BUILDING'});
-                log("Logic: Constructing new sector to scale infrastructure.");
-            } else {
-                buildStructure(x, z, h, 'TECH');
-                cityData.structures.push({x, z, h, type: 'TECH'});
-                cityData.techLevel += 0.2;
-                document.getElementById('tech').innerText = cityData.techLevel.toFixed(1);
-                log("Innovation: AI achieved breakthrough. Tech level elevated.");
-            }
-            localStorage.setItem('sovereignCity', JSON.stringify(cityData));
+            addThought(thought, "Deploying new infrastructure node.");
         }, 3000);
 
-        function animate() {
-            requestAnimationFrame(animate);
-            renderer.render(scene, camera);
-        }
+        city.structures.forEach(s => createStructure(s.x, s.z, s.h, 'BUILDING'));
+        function animate() { requestAnimationFrame(animate); renderer.render(scene, camera); }
         animate();
     </script>
 </body>
